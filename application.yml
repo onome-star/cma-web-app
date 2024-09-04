@@ -1,0 +1,14 @@
+#server:
+  spring:
+    datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://cmadb.cdk48280uml2.eu-west-2.rds.amazonaws.com:3306/customer_app
+      username: admin
+      password: 
+    logging:
+      level:
+        root: ERROR
+        org.springframework.web: DEBUG
+        org.hibernate: ERROR
+        org.hibernate.SQL: ERROR
+        com.jmfsoft.springmvccustomer: DEBUG
