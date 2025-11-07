@@ -2,9 +2,9 @@
   spring:
     datasource:
       driver-class-name: com.mysql.cj.jdbc.Driver
-      url: jdbc:mysql://cmadb.cdk48280uml2.eu-west-2.rds.amazonaws.com:3306/customer_app
+      url: jdbc:mysql://crm-db.c5q4ick4gfkt.eu-west-2.rds.amazonaws.com:3306/customer_app
       username: admin
-      password: 
+      password: Tester123
     logging:
       level:
         root: ERROR

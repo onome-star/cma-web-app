@@ -1,0 +1,25 @@
+variables:
+  DOCKER_REGISTRY: 788352914832.dkr.ecr.eu-west-2.amazonaws.com
+  AWS_DEFAULT_REGION: eu-west-2
+  APP_NAME: crm-app
+  DOCKER_HOST: tcp://docker:2375
+
+stages:
+  - build
+  - package
+
+docker-package:
+  stage: package
+  image: 
+    name: amazon/aws-cli
+    entrypoint: [""] 
+  services:
+    - docker:dind
+  before_script:
+    - yum install docker -y
+
+  script:
+    - echo $APP_NAME
+    - docker build -t $DOCKER_REGISTRY/$APP_NAME:$CI_COMMIT_SHORT_SHA .
+    - aws ecr get-login-password --region eu-west-2 | docker login --username AWS --password-stdin $DOCKER_REGISTRY
+    - docker push $DOCKER_REGISTRY/$APP_NAME:$CI_COMMIT_SHORT_SHA
